@@ -11,6 +11,7 @@
 
 namespace Datlechin\Placements\Tests\integration;
 
+use Carbon\Carbon;
 use Datlechin\Placements\Support\Permissions;
 use Flarum\Group\Group;
 use Flarum\Testing\integration\RetrievesAuthorizedUsers;
@@ -464,7 +465,7 @@ class PlacementApiTest extends TestCase
         $this->database()->table('placement_advertisers')->insert(['id' => 1, 'name' => 'Acme']);
         $this->database()->table('placement_campaigns')->where('id', 1)->update(['advertiser_id' => 1]);
         $this->database()->table('placement_stats')->insert([
-            'bucket_start' => '2026-08-28 10:00:00',
+            'bucket_start' => Carbon::now()->subDay()->startOfHour()->toDateTimeString(),
             'campaign_id' => 1,
             'creative_id' => 1,
             'placement_key' => 'index_above_list',
@@ -577,12 +578,12 @@ class PlacementApiTest extends TestCase
 
         $this->database()->table('placement_stats')->insert([
             [
-                'bucket_start' => '2026-08-28 10:00:00', 'campaign_id' => 1, 'creative_id' => 1,
+                'bucket_start' => Carbon::now()->subDay()->startOfHour()->toDateTimeString(), 'campaign_id' => 1, 'creative_id' => 1,
                 'placement_key' => 'index_above_list', 'device' => 'desktop',
                 'impressions' => 1111, 'viewable_impressions' => 0, 'clicks' => 0,
             ],
             [
-                'bucket_start' => '2026-08-28 10:00:00', 'campaign_id' => 2, 'creative_id' => 2,
+                'bucket_start' => Carbon::now()->subDay()->startOfHour()->toDateTimeString(), 'campaign_id' => 2, 'creative_id' => 2,
                 'placement_key' => 'index_above_list', 'device' => 'desktop',
                 'impressions' => 9999, 'viewable_impressions' => 0, 'clicks' => 0,
             ],
